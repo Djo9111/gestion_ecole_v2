@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_ecole_absence_tree" model="ir.ui.view">
+            <field name="name">ecole.absence.tree</field>
+            <field name="model">ecole.absence</field>
+            <field name="arch" type="xml">
+                <tree string="Liste des Absences">
+                    <field name="etudiant_id"/>
+                    <field name="matiere_id"/>
+                    <field name="date_absence"/>
+                    <field name="justifie" widget="boolean_toggle"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_ecole_absence_form" model="ir.ui.view">
+            <field name="name">ecole.absence.form</field>
+            <field name="model">ecole.absence</field>
+            <field name="arch" type="xml">
+                <form string="Fiche d'Absence">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="etudiant_id"/>
+                                <field name="matiere_id"/>
+                                <field name="date_absence"/>
+                            </group>
+                            <group>
+                                <field name="justifie"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Détails">
+                                <field name="commentaire" placeholder="Ajouter un commentaire..."/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_ecole_absence" model="ir.actions.act_window">
+            <field name="name">Absences</field>
+            <field name="res_model">ecole.absence</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Cliquez pour créer une nouvelle absence.
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>

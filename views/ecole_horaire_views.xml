@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data>
+    <!-- Form -->
+    <record id="view_ecole_horaire_form" model="ir.ui.view">
+      <field name="name">ecole.horaire.form</field>
+      <field name="model">ecole.horaire</field>
+      <field name="arch" type="xml">
+        <form string="Créneau horaire">
+          <sheet>
+            <group>
+              <field name="name" readonly="1"/>
+              <field name="jour"/>
+              <field name="heure_debut"/>
+              <field name="heure_fin"/>
+            </group>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <!-- Tree -->
+    <record id="view_ecole_horaire_tree" model="ir.ui.view">
+      <field name="name">ecole.horaire.tree</field>
+      <field name="model">ecole.horaire</field>
+      <field name="arch" type="xml">
+        <tree string="Créneaux Horaires">
+          <field name="name"/>
+          <field name="jour"/>
+          <field name="heure_debut"/>
+          <field name="heure_fin"/>
+        </tree>
+      </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_ecole_horaire" model="ir.actions.act_window">
+      <field name="name">Créneaux Horaires</field>
+      <field name="res_model">ecole.horaire</field>
+      <field name="view_mode">tree,form</field>
+    </record>
+  </data>
+</odoo>

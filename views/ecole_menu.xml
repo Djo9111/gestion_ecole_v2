@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Menu principal -->
+        <menuitem id="ecole_menu_root" name="Gestion Ecole" sequence="10"/>
+
+        <!-- Étudiants -->
+        <menuitem id="ecole_etudiant_menu" name="Etudiants" parent="ecole_menu_root" action="ecole_etudiant_action"/>
+
+        <!-- Professeurs -->
+        <menuitem id="ecole_professeur_menu" name="Professeurs" parent="ecole_menu_root" action="ecole_professeur_action"/>
+
+        <!-- Matières -->
+        <menuitem id="ecole_matiere_menu" name="Matieres" parent="ecole_menu_root" action="ecole_matiere_action"/>
+
+        <!-- Classes -->
+        <menuitem id="ecole_classe_menu" name="Classes" parent="ecole_menu_root" action="ecole_classe_action"/>
+
+        <!-- Notes -->
+        <menuitem id="ecole_notes_menu_root" name="Notes" parent="ecole_menu_root" sequence="20"/>
+        <menuitem id="ecole_notes_dashboard_menu" name="Analyse des Notes" parent="ecole_notes_menu_root" action="ecole_note_action" sequence="10"/>
+
+        <!-- Paiements -->
+        <menuitem id="ecole_paiement_menu" name="Paiements" parent="ecole_menu_root" action="ecole_paiement_action" sequence="20"/>
+
+        <!-- Absences -->
+        <menuitem id="ecole_absence_menu" name="Absences" parent="ecole_menu_root" action="action_ecole_absence" sequence="30"/>
+
+        <!-- Emploi du temps -->
+        <menuitem id="ecole_edt_menu_root" name="Emploi du Temps" parent="ecole_menu_root" sequence="40"/>
+        <menuitem id="ecole_horaire_menu" name="Créneaux Horaires" parent="ecole_edt_menu_root" action="action_ecole_horaire" sequence="10"/>
+        <menuitem id="ecole_emploi_du_temps_menu" name="Planning des Cours" parent="ecole_edt_menu_root" action="action_ecole_edt" sequence="20"/>
+    </data>
+</odoo>

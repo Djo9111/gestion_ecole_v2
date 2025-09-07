@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="ecole_paiement_tree_view" model="ir.ui.view">
+            <field name="name">ecole.paiement.tree</field>
+            <field name="model">ecole.paiement</field>
+            <field name="arch" type="xml">
+                <tree string="Paiements">
+                    <field name="name"/>
+                    <field name="etudiant_id"/>
+                    <field name="date_paiement"/>
+                    <field name="montant"/>
+                    <field name="etat_paiement"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="ecole_paiement_form_view" model="ir.ui.view">
+            <field name="name">ecole.paiement.form</field>
+            <field name="model">ecole.paiement</field>
+            <field name="arch" type="xml">
+                <form string="Fiche Paiement">
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="etudiant_id"/>
+                            <field name="date_paiement"/>
+                            <field name="montant"/>
+                            <field name="etat_paiement"/>
+                        </group>
+                        <notebook>
+                            <page string="Description">
+                                <field name="description"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="ecole_paiement_action" model="ir.actions.act_window">
+            <field name="name">Paiements</field>
+            <field name="res_model">ecole.paiement</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+    </data>
+</odoo>
